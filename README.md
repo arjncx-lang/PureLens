@@ -5,61 +5,59 @@
 <h1 align="center">PureLens</h1>
 
 <p align="center">
-  <strong>A zero-bloat Android Camera2 app built for clean, natural computational photos and true Bayer RAW (.dng) capture.</strong>
+  <strong>No beauty filters. No AI plastic skin. No bloated OEM camera UI.</strong><br/>
+  Just crisp computational photos and true Bayer RAW (<code>.dng</code>) straight from your Android camera sensor.
 </p>
 
 <p align="center">
-  <a href="https://github.com/arjncx-lang/PureLens/releases">Download Optimized Release APK</a>
+  <a href="https://github.com/arjncx-lang/PureLens/releases">Download Optimized APK</a>
 </p>
 
 ---
 
-## Why I Created This
+## Why This Exists
 
-Stock Android OEM camera apps are overloaded with forced beauty smoothing, artificial AI sharpening, ads, watermarks, and sluggish UI — while either hiding `RAW` support completely or locking it behind bloated "Pro" menus.
+Stock Android camera apps ruin photos before you even see them: forced skin smoothing, aggressive sharpening halos, slow UI, ads, and hidden RAW controls.
 
-I built **PureLens** to strip away all the junk and get **everything out of the phone's actual camera hardware**:
-- **Real, crisp, natural photos** in `PHOTO` mode using proven open-source computational photography algorithms (no plastic skin smoothing or AI hallucinations).
-- **True pre-ISP Bayer `.dng` files** in `RAW` mode on both front and back cameras (when supported by hardware).
-- **Instant, clean interface** with zero ads, zero telemetry, and direct integration with [Galleries](https://github.com/arjncx-lang/Galleries).
+**PureLens** strips everything down to two fast modes (`PHOTO` and `RAW`) and squeezes the most out of Camera2:
+- **`PHOTO` mode**: Fires a 3-frame hardware burst (`captureBurst`), aligns it down to `1px`, rejects motion ghosts, cleans shadow noise, and outputs a sharp, natural 98% JPEG.
+- **`RAW` mode**: Captures untouched 10-to-14-bit `RAW_SENSOR` (`.dng`) files on both front and back cameras (when supported by hardware).
+- **Zero bloat**: No ads, no analytics, no background services.
 
 ---
 
 ## Screenshot
 
 <p align="center">
-  <img src="assets/screenshot.png" width="320" alt="PureLens App Screenshot" />
+  <img src="assets/screenshot.png" width="320" alt="PureLens Screenshot" />
 </p>
 
 ---
 
-## How `PHOTO` Mode Works (Computational Pipeline)
+## What Happens When You Press the Shutter (`PHOTO`)
 
-Instead of relying on a single noisy frame or aggressive OEM filters, `PHOTO` mode runs a 7-stage native Camera2 pipeline (`ComputationalPipeline.java`):
-
-1. **AF/AE Pre-Capture Lock + OIS/EIS**: Locks focus and exposure before firing (for sharp close-ups and landscapes) with hardware optical/video stabilization and `HIGH_QUALITY` ISP flags.
-2. **Locked-AE/AWB 3-Frame `captureBurst()`**: Fires 3 frames back-to-back with locked exposure & white balance to eliminate inter-frame flicker and lag.
-3. **Lucky Imaging (`pickSharpestFrame`)**: Scores all 3 frames via Laplacian variance and picks the sharpest frame as the alignment anchor.
-4. **Coarse-to-Fine `1px` Alignment + Ghost Rejection**: Aligns frames down to `1px` to eliminate hand-shake blur and suppresses moving-object ghosting.
-5. **Shadow Chroma & Bilateral Luma Denoise**: Smooths color speckles and dark shadow grain while preserving edges.
-6. **Local DRO + AgX Highlight Roll-off**: `32×24` local luminance grid (contrast-limited) lifts shadows naturally while AgX-style roll-off keeps bright highlights creamy and unclipped.
-7. **Integral-Image Multi-Scale Clarity + Thresholded Crispness**: Fast summed-area-table local contrast and edge-only sharpening, saved at `98%` JPEG quality.
+1. **AF/AE Lock + Stabilization**: Locks focus and exposure (for sharp close-ups and landscapes) with OIS/EIS and `HIGH_QUALITY` ISP flags.
+2. **Locked 3-Frame `captureBurst()`**: Locks exposure and white balance across all 3 frames so there is zero flicker or lag.
+3. **Lucky Imaging**: Scores each frame by Laplacian variance and picks the sharpest frame as the anchor.
+4. **`1px` Alignment + Ghost Rejection**: Coarse-to-fine patch matching removes hand-shake blur while suppressing moving-object ghosts.
+5. **Shadow Denoise**: Cleans color speckles and dark shadow grain without blurring edges.
+6. **Local DRO + AgX Roll-Off + Clarity**: Contrast-limited `32x24` shadow lift, creamy highlight roll-off, integral-image local contrast, and edge-only crispness.
 
 ---
 
-## Features
+## Controls
 
-- **`PHOTO` & `RAW` Modes**: Switch between enhanced computational JPEGs and pure `RAW_SENSOR` (`.dng`) in one tap.
-- **Essential Controls**: Flash (`OFF` / `ON` / `TORCH`), Timer (`OFF` / `3s` / `10s`), `3×3` Grid, Tap-to-Focus & Meter (with auto-reset), Pinch-to-Zoom, and Front/Back Camera Switch.
-- **Direct Gallery Integration**: Opens captured photos straight in [Galleries](https://github.com/arjncx-lang/Galleries) (or your system viewer).
-- **Tiny R8-Optimized APK**: Built with `minifyEnabled true` and `shrinkResources true` with zero third-party bloat.
+- **Modes**: `PHOTO` (computational JPEG) and `RAW` (`.dng`)
+- **Top Bar**: Flash (`OFF` / `ON` / `TORCH`), Timer (`OFF` / `3s` / `10s`), `3x3` Grid
+- **Gestures**: Tap-to-Focus & Meter (auto-resets after 4s), Pinch-to-Zoom, Front/Back Switch
+- **Gallery Shortcut**: Opens your shot directly in [Galleries](https://github.com/arjncx-lang/Galleries)
 
 ---
 
 ## Download & Build
 
-- **Prebuilt APK**: Grab the latest `PureLens-v1.0.0-release.apk` from the [Releases](https://github.com/arjncx-lang/PureLens/releases) page.
-- **Build from source**:
+- **APK**: Grab `PureLens-v1.0.0-release.apk` from [Releases](https://github.com/arjncx-lang/PureLens/releases).
+- **Source Build**:
   ```bash
   ./gradlew assembleRelease
   ```
