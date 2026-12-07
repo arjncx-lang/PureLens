@@ -62,3 +62,13 @@ Stock Android camera apps ruin photos before you even see them: forced skin smoo
   ./gradlew assembleRelease
   ```
   Requires Android SDK 35 (`minSdk 29`), Java 17+.
+
+
+---
+
+## FAQ
+
+- **What makes PureLens different from stock Android camera apps?**
+  PureLens uses Android Camera2 with a transparent computational photography pipeline: 3-frame burst alignment, ghost-rejected HDR+ fusion, shadow denoise, local DRO tone mapping, AgX highlight roll-off, and true `RAW_SENSOR` `.dng` capture, with zero bloat, ads, or beauty filters.
+- **Does PureLens work offline and save `.dng` RAW files?**
+  Yes. PureLens works completely offline and captures full-resolution 16-bit DNG RAW files on supported Camera2 devices.
