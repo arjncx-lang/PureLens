@@ -29,7 +29,7 @@ Stock Android camera apps ruin photos before you even see them: forced skin smoo
 ## Screenshot
 
 <p align="center">
-  <img src="assets/screenshot.png" width="320" alt="PureLens Screenshot" />
+  <img src="assets/screenshot.png?v=2" width="320" alt="PureLens Screenshot" />
 </p>
 
 ---
